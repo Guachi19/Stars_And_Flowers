@@ -8,6 +8,34 @@ const canvas = document.querySelector("#cosmos");
 const ctx = canvas.getContext("2d", { alpha: false });
 const recordButton = document.querySelector("#recordButton");
 const screenReaderStatus = document.querySelector("#screenReaderStatus");
+const unlockScreen = document.querySelector("#unlockScreen");
+const unlockCountdown = document.querySelector("#unlockCountdown");
+
+const unlockAt = new Date(2026, 11, 23, 0, 0, 0);
+let unlockTimer;
+let experienceInitialized = false;
+
+function updateUnlockScreen() {
+  const remaining = unlockAt.getTime() - Date.now();
+
+  if (remaining <= 0) {
+    unlockScreen.classList.add("is-unlocked");
+    unlockScreen.setAttribute("aria-hidden", "true");
+    clearInterval(unlockTimer);
+    initializeExperience();
+    return true;
+  }
+
+  const totalSeconds = Math.ceil(remaining / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  unlockCountdown.textContent =
+    `Faltan ${days}d ${hours.toString().padStart(2, "0")}h ` +
+    `${minutes.toString().padStart(2, "0")}m ${seconds.toString().padStart(2, "0")}s`;
+  return false;
+}
 
 const state = {
   width: 0,
@@ -562,10 +590,20 @@ async function recordGif() {
   }
 }
 
-recordButton.addEventListener("click", recordGif);
-window.addEventListener("resize", resize);
+function initializeExperience() {
+  if (experienceInitialized) return;
+  experienceInitialized = true;
+  recordButton.addEventListener("click", recordGif);
+  window.addEventListener("resize", resize);
 
-resize();
-requestAnimationFrame(render);
-fetchNasaImages();
-fetchFlowerPhotos();
+  resize();
+  requestAnimationFrame(render);
+  fetchNasaImages();
+  fetchFlowerPhotos();
+}
+
+if (!updateUnlockScreen()) {
+  unlockTimer = setInterval(updateUnlockScreen, 1000);
+} else {
+  initializeExperience();
+}

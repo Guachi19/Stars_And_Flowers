@@ -20,6 +20,68 @@ button {
   font: inherit;
 }
 
+#unlockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(123, 79, 149, 0.28), transparent 28rem),
+    linear-gradient(145deg, #10091c, #030309 70%);
+  transition: opacity 500ms ease, visibility 500ms ease;
+}
+
+#unlockScreen.is-unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.unlock-card {
+  width: min(520px, calc(100vw - 48px));
+  padding: clamp(32px, 7vw, 64px) clamp(24px, 6vw, 48px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  text-align: center;
+  background: rgba(10, 8, 24, 0.68);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(20px);
+}
+
+.unlock-star {
+  display: block;
+  margin-bottom: 18px;
+  color: #f6dca3;
+  font-size: 28px;
+  text-shadow: 0 0 24px rgba(246, 220, 163, 0.72);
+}
+
+.unlock-eyebrow {
+  margin: 0 0 10px;
+  color: #c7b8d5;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.unlock-card h1 {
+  margin: 0;
+  color: #fffaf2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.unlock-countdown {
+  min-height: 1.5em;
+  margin: 24px 0 0;
+  color: #d8cadf;
+  font-size: clamp(0.95rem, 3vw, 1.1rem);
+}
+
 .experience,
 #cosmos {
   width: 100vw;
