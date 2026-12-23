@@ -52,6 +52,42 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 @media(max-width:580px){.journey{left:12px;transform:none;gap:1px;padding:4px}.journey button{width:34px;height:34px}.journey-label{min-width:84px}#sceneName{font-size:.9rem}.tools{gap:5px}.tools button{width:40px;height:40px}.scene-info{top:24px;left:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+#musicPanel{right:clamp(12px,3vw,36px);bottom:72px;width:min(280px,calc(100vw - 24px));max-height:calc(100svh - 88px);padding:12px;border-radius:14px}
+.music-heading{margin-bottom:8px}
+.music-heading h2{font-size:1.25rem;margin:2px 0}
+#trackSelect{padding:7px}
+.music-actions{gap:6px;margin:7px 0}
+.music-actions button,#enterButton{padding:8px 10px;font-size:.76rem}
+.music-actions a{font-size:.68rem}
+#musicPlayer{height:120px;border-radius:6px}
+.music-note{font-size:.68rem;margin:8px 0 0}
+.track-carousel{margin:2px 0 6px}
+.track-carousel button{width:28px;height:28px}
+
+@media(max-width:580px){
+  #musicPanel{right:12px;bottom:68px;width:min(220px,calc(100vw - 24px));max-height:calc(100svh - 84px);padding:8px;border-radius:12px}
+  .music-heading{margin-bottom:5px}
+  .music-heading small{font-size:.52rem}
+  .music-heading h2{font-size:1rem;margin:1px 0}
+  .music-heading button{width:30px;height:30px}
+  #musicPanel label{font-size:.68rem;margin-bottom:3px}
+  #trackSelect{padding:5px;font-size:.72rem}
+  .track-carousel{font-size:.62rem;margin:1px 0 4px}
+  .track-carousel button{width:24px;height:24px;font-size:1.1rem}
+  .music-actions{margin:5px 0;gap:4px}
+  .music-actions button{padding:7px 8px;font-size:.68rem}
+  .music-actions a{font-size:.62rem}
+  #musicPlayer{height:96px}
+  .music-note{font-size:.62rem;line-height:1.25;margin:5px 0 0}
+}
+
 .quiet-entry{display:block;margin:12px auto 0;background:none;border:0;color:#e4cbdc;text-decoration:underline;font-size:.78rem;padding:8px}
 
 .dedication-title{font:400 clamp(2rem,4.5vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:0 0 12px;color:#fff4f5}.dedication-text{font:italic clamp(.95rem,1.5vw,1.15rem)/1.45 Georgia,serif;max-width:min(410px,70vw);margin:0;color:#f4e0ee;text-wrap:balance}.track-carousel{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px;color:#ead5e7;font-size:.75rem}.track-carousel button{border:1px solid var(--edge);background:#ffffff0b;border-radius:50%;width:34px;height:34px;font-size:1.4rem;line-height:1}.track-carousel button:hover{background:#ffffff20}@media(max-width:580px){.dedication-title{font-size:2rem}.dedication-text{font-size:.9rem;max-width:260px}.journey-label{min-width:92px}#sceneDots{gap:1px}#sceneDots button{width:13px}}
+
+.track-carousel{margin:2px 0 6px;font-size:.68rem}
+.track-carousel button{width:28px;height:28px;font-size:1.1rem}
+@media(max-width:580px){
+  .track-carousel{margin:1px 0 4px;font-size:.62rem}
+  .track-carousel button{width:24px;height:24px;font-size:1.1rem}
+}
