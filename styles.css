@@ -1,210 +1,57 @@
-:root {
-  color-scheme: dark;
-  --progress: 0deg;
-}
+:root{color-scheme:dark;--ink:#f7ebeb;--muted:#c7b9ce;--glass:rgba(13,11,24,.77);--edge:rgba(235,220,255,.23);--progress:0deg}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#070711;color:var(--ink);font-family:system-ui,sans-serif}
+button,select,input{font:inherit}
+button,a,select,input{touch-action:manipulation}
+button{color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #edcfef;outline-offset:4px}
+.experience,#cosmos{width:100%;height:100svh}
+.experience{position:relative}
+#cosmos{position:absolute;inset:0;display:block;background:radial-gradient(ellipse at 62% 30%,#30254e,#070711 72%);pointer-events:none}
+.scene-info{position:absolute;left:clamp(20px,4vw,56px);top:clamp(22px,4vw,50px);z-index:2;text-shadow:0 2px 18px #000}
+.wordmark{font:400 clamp(1.6rem,4vw,2.7rem)/1.05 Georgia,serif;letter-spacing:-.07em;margin:0 0 8px}
+.wordmark span{font-style:italic;color:#efb9cd}
+.scene-info a{color:#e3d9eb;font-size:.69rem;letter-spacing:.08em;text-decoration:none}
+.scene-info a[href]:hover{text-decoration:underline}
+.journey,.tools{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;gap:7px}
+.journey{left:50%;transform:translateX(-50%);padding:7px 10px;border:1px solid var(--edge);border-radius:40px;background:var(--glass);backdrop-filter:blur(18px)}
+.journey button,.tools button,.music-heading button{display:grid;place-items:center;border:1px solid transparent;background:transparent;border-radius:50%;width:40px;height:40px;font-size:1.4rem;line-height:1}
+.journey button:hover,.tools button:hover,.music-heading button:hover{background:#ffffff16}
+.journey-label{text-align:center;min-width:104px;white-space:nowrap}
+#sceneName{font:400 1rem Georgia,serif}
+#sceneDots{display:flex;gap:4px;justify-content:center;margin-top:6px}
+#sceneDots button{padding:0;width:20px;height:16px;position:relative}
+#sceneDots button::after{content:"";width:5px;height:5px;border-radius:50%;background:#fff6;position:absolute;inset:0;margin:auto}
+#sceneDots button[aria-current="true"]::after{background:#f6c5df;box-shadow:0 0 9px #f8a8d7}
+.tools{right:clamp(12px,3vw,36px)}
+.tools button{background:var(--glass);border-color:var(--edge);backdrop-filter:blur(18px);width:44px;height:44px}
+#recordButton.is-recording{background:conic-gradient(#e7b2d0 var(--progress),#20172c var(--progress))}
+#recordButton:disabled{cursor:wait}
+#musicPanel{position:absolute;z-index:4;right:clamp(12px,3vw,36px);bottom:80px;width:min(350px,calc(100vw - 24px));max-height:calc(100svh - 96px);overflow:auto;padding:18px;border:1px solid var(--edge);border-radius:20px;background:var(--glass);backdrop-filter:blur(24px);box-shadow:0 18px 50px #0008}
+.music-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.music-heading small{font-size:.63rem;letter-spacing:.19em;color:#e6bdcf}
+.music-heading h2{font:normal 1.65rem Georgia,serif;margin:4px 0}
+#musicPanel label{display:block;color:var(--muted);font-size:.8rem;margin-bottom:6px}
+#trackSelect{width:100%;background:#151221;color:var(--ink);padding:10px;border:1px solid var(--edge);border-radius:8px}
+.music-actions{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.music-actions button,#enterButton{border:1px solid #eec8df80;border-radius:40px;background:#ebc6db;color:#281728;font-size:.85rem;font-weight:600;padding:12px 16px}
+.music-actions a{font-size:.75rem;color:#efc4df}
+#musicPlayer{display:block;width:100%;height:200px;border:0;border-radius:8px;background:#000}
+.music-note{font-size:.75rem;line-height:1.5;color:var(--muted)}
+#unlockScreen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 30%,#aa6caa22,transparent 60%),rgba(4,3,13,.7);backdrop-filter:blur(12px);transition:opacity .8s,visibility .8s}
+#unlockScreen.is-unlocked{opacity:0;visibility:hidden;pointer-events:none}
+.unlock-card{width:min(500px,100%);padding:clamp(30px,6vw,62px);border:1px solid var(--edge);border-radius:26px;text-align:center;background:#151024b8;box-shadow:0 24px 80px #0008}
+.unlock-star{display:block;color:#f6ceec;font-size:32px;text-shadow:0 0 25px #dc97d6;margin-bottom:20px}
+.unlock-eyebrow{color:#e1bacc;letter-spacing:.18em;text-transform:uppercase;font-size:.69rem;margin:0 0 13px}
+.unlock-card h1{font:normal clamp(2.4rem,8vw,4.3rem)/1.02 Georgia,serif;letter-spacing:-.07em;margin:0;color:#fff5f5}
+.unlock-countdown{color:#d7c9de;font-size:.95rem;line-height:1.6;margin:20px 0}
+#enterButton{padding:14px 22px;font-size:.9rem}
+#enterButton span{margin-left:16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:580px){.journey{left:12px;transform:none;gap:1px;padding:4px}.journey button{width:34px;height:34px}.journey-label{min-width:84px}#sceneName{font-size:.9rem}.tools{gap:5px}.tools button{width:40px;height:40px}.scene-info{top:24px;left:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-* {
-  box-sizing: border-box;
-}
+.quiet-entry{display:block;margin:12px auto 0;background:none;border:0;color:#e4cbdc;text-decoration:underline;font-size:.78rem;padding:8px}
 
-html,
-body {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-  overflow: hidden;
-  background: #03030a;
-}
-
-button {
-  font: inherit;
-}
-
-#unlockScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background:
-    radial-gradient(circle at 50% 38%, rgba(123, 79, 149, 0.28), transparent 28rem),
-    linear-gradient(145deg, #10091c, #030309 70%);
-  transition: opacity 500ms ease, visibility 500ms ease;
-}
-
-#unlockScreen.is-unlocked {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.unlock-card {
-  width: min(520px, calc(100vw - 48px));
-  padding: clamp(32px, 7vw, 64px) clamp(24px, 6vw, 48px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 28px;
-  text-align: center;
-  background: rgba(10, 8, 24, 0.68);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
-  backdrop-filter: blur(20px);
-}
-
-.unlock-star {
-  display: block;
-  margin-bottom: 18px;
-  color: #f6dca3;
-  font-size: 28px;
-  text-shadow: 0 0 24px rgba(246, 220, 163, 0.72);
-}
-
-.unlock-eyebrow {
-  margin: 0 0 10px;
-  color: #c7b8d5;
-  font-size: 0.76rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.unlock-card h1 {
-  margin: 0;
-  color: #fffaf2;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2rem, 7vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.08;
-}
-
-.unlock-countdown {
-  min-height: 1.5em;
-  margin: 24px 0 0;
-  color: #d8cadf;
-  font-size: clamp(0.95rem, 3vw, 1.1rem);
-}
-
-.experience,
-#cosmos {
-  width: 100vw;
-  height: 100svh;
-}
-
-.experience {
-  position: relative;
-}
-
-#cosmos {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 68% 38%, #201842 0, transparent 34%),
-    radial-gradient(circle at 22% 78%, #2a1028 0, transparent 32%),
-    #03030a;
-}
-
-.record-button {
-  position: fixed;
-  z-index: 2;
-  right: clamp(18px, 3vw, 42px);
-  bottom: clamp(18px, 3vw, 42px);
-  width: 54px;
-  height: 54px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.23);
-  border-radius: 50%;
-  background: rgba(5, 5, 12, 0.48);
-  color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.26);
-  backdrop-filter: blur(18px) saturate(130%);
-  cursor: pointer;
-  pointer-events: auto;
-  transition: transform 180ms ease, background 180ms ease, opacity 180ms ease;
-}
-
-.record-button::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(244, 184, 200, 0.95) var(--progress),
-    rgba(255, 255, 255, 0.08) var(--progress)
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease;
-}
-
-.record-button::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: 50%;
-  background: rgba(5, 5, 12, 0.68);
-  backdrop-filter: blur(18px);
-  pointer-events: none;
-}
-
-.record-button svg {
-  position: relative;
-  z-index: 1;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.55;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: none;
-}
-
-.record-button:hover {
-  transform: scale(1.06);
-  background: rgba(22, 15, 27, 0.64);
-}
-
-.record-button:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.86);
-  outline-offset: 4px;
-}
-
-.record-button:disabled {
-  cursor: wait;
-}
-
-.record-button.is-recording::before {
-  opacity: 1;
-}
-
-.record-button.is-recording svg {
-  animation: breathe 1.2s ease-in-out infinite;
-}
-
-@keyframes breathe {
-  50% {
-    opacity: 0.45;
-  }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .record-button,
-  .record-button svg {
-    animation: none;
-    transition: none;
-  }
-}
+.dedication-title{font:400 clamp(2rem,4.5vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:0 0 12px;color:#fff4f5}.dedication-text{font:italic clamp(.95rem,1.5vw,1.15rem)/1.45 Georgia,serif;max-width:min(410px,70vw);margin:0;color:#f4e0ee;text-wrap:balance}.track-carousel{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px;color:#ead5e7;font-size:.75rem}.track-carousel button{border:1px solid var(--edge);background:#ffffff0b;border-radius:50%;width:34px;height:34px;font-size:1.4rem;line-height:1}.track-carousel button:hover{background:#ffffff20}@media(max-width:580px){.dedication-title{font-size:2rem}.dedication-text{font-size:.9rem;max-width:260px}.journey-label{min-width:92px}#sceneDots{gap:1px}#sceneDots button{width:13px}}

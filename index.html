@@ -1,42 +1,54 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Un fondo cósmico animado con imágenes astronómicas reales."
-    />
-    <title>Flowers & Stars</title>
-    <link rel="preconnect" href="https://images-api.nasa.gov" />
-    <link rel="preconnect" href="https://images-assets.nasa.gov" />
-    <link rel="stylesheet" href="./styles.css?v=20261222" />
-  </head>
-  <body>
-    <div id="unlockScreen" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
-      <div class="unlock-card">
-        <span class="unlock-star" aria-hidden="true">✦</span>
-        <p class="unlock-eyebrow">Una sorpresa especial</p>
-        <h1 id="unlockTitle">Disponible el 23 de diciembre</h1>
-        <p id="unlockCountdown" class="unlock-countdown" aria-live="polite"></p>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090914" />
+  <meta name="description" content="Un viaje entre estrellas, galaxias y flores." />
+  <title>Stars &amp; Flowers</title>
+  <link rel="stylesheet" href="./styles.css?v=20261223e" />
+</head>
+<body>
+  <main class="experience">
+    <canvas id="cosmos" aria-label="Jardín de flores bajo un cielo cósmico animado"></canvas>
+    <header class="scene-info">
+      <h1 class="dedication-title">Feliz mes amor</h1>
+      <p class="dedication-text">Brindo para ver las estrellas florecer como veo a las flores brillar en tus ojos como infinitas galaxias</p>
+    </header>
+    <nav class="journey" aria-label="Recorrido por el espacio">
+      <button id="previousScene" aria-label="Escena anterior" type="button">‹</button>
+      <div class="journey-label"><span id="sceneName">La Luna</span><div id="sceneDots" aria-label="Escenas"></div></div>
+      <button id="nextScene" aria-label="Escena siguiente" type="button">›</button>
+      <button id="pauseScene" aria-label="Pausar recorrido" title="Pausar recorrido" type="button">Ⅱ</button>
+    </nav>
+    <div class="tools">
+      <button id="musicButton" aria-label="Música" aria-controls="musicPanel" aria-expanded="false" title="Música" type="button">♫</button>
+      <button id="recordButton" aria-label="Guardar fondo como GIF" title="Guardar GIF" type="button"><span aria-hidden="true">◉</span></button>
     </div>
-    <main class="experience">
-      <canvas id="cosmos" aria-label="Fondo cósmico animado"></canvas>
-      <button
-        id="recordButton"
-        class="record-button"
-        type="button"
-        aria-label="Guardar fondo como GIF"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 5.5h7.2a2.8 2.8 0 0 1 2.8 2.8v7.4a2.8 2.8 0 0 1-2.8 2.8H7a2.8 2.8 0 0 1-2.8-2.8V8.3A2.8 2.8 0 0 1 7 5.5Z"/>
-          <path d="m17 10 3.2-1.8v7.6L17 14"/>
-          <circle cx="10.6" cy="12" r="2.3"/>
-        </svg>
-      </button>
-      <span id="screenReaderStatus" class="sr-only" aria-live="polite"></span>
-    </main>
-    <script type="module" src="./app.js?v=20261222"></script>
-  </body>
+    <section id="musicPanel" aria-label="Música" hidden>
+      <div class="music-heading"><div><small>BANDA SONORA</small><h2>Para este viaje</h2></div><button id="closeMusic" aria-label="Cerrar o detener reproductor" type="button">×</button></div>
+      <label for="trackSelect">Elige una canción</label>
+      <div class="track-carousel"><button id="previousTrack" type="button" aria-label="Canción anterior">‹</button><span>Una canción para nosotros</span><button id="nextTrack" type="button" aria-label="Canción siguiente">›</button></div>
+      <select id="trackSelect"></select>
+      <div class="music-actions">
+        <button id="playOfficial" type="button">Reproducir en YouTube</button>
+        <a id="officialLink" target="_blank" rel="noopener noreferrer">Abrir canción ↗</a>
+      </div>
+      <iframe id="musicPlayer" title="Reproductor oficial de YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+      <p class="music-note">La musica nos salva de la locura, pero yo carezco de cordura desde que bese tus labios</p>
+    </section>
+    <span id="screenReaderStatus" class="sr-only" aria-live="polite"></span>
+  </main>
+  <div id="unlockScreen" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+    <div class="unlock-card">
+      <span class="unlock-star" aria-hidden="true">✦</span>
+      <p class="unlock-eyebrow">Una sorpresa especial</p>
+      <h1 id="unlockTitle">Disponible el 23 de diciembre</h1>
+      <p id="unlockCountdown" class="unlock-countdown" aria-live="polite"></p>
+      <button id="enterButton" type="button" hidden>Entrar con música <span aria-hidden="true">↗</span></button>
+      <button id="enterQuiet" class="quiet-entry" type="button" hidden>Entrar sin música</button>
+    </div>
+  </div>
+  <script type="module" src="./app.js?v=20261223e"></script>
+</body>
 </html>
